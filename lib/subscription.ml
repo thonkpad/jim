@@ -3,14 +3,17 @@ type t = {
   plan : plan;
   start : Ptime.date;
   finish : Ptime.date;
+  payment : payment;
 }
 
 and plan = Daily | Weekly | Monthly
+and payment = Free | Cash | Gcash
 
 let customer t = t.customer
 let plan t = t.plan
 let start t = t.start
 let finish t = t.finish
+let payment t = t.payment
 
 let expire_date t =
   let ptime_of_finish = Ptime.of_date (finish t) in
@@ -18,7 +21,7 @@ let expire_date t =
   | Some t -> Ptime.to_date t
   | None -> failwith "couldn't compute expiry date"
 
-let make customer plan =
+let make customer plan payment =
   let ( let* ) = Result.bind in
   let now = Ptime_clock.now () in
   let start = Ptime.to_date now in
@@ -28,13 +31,13 @@ let make customer plan =
     | None -> Error "date out of range"
   in
   match plan with
-  | Daily -> Ok { customer; plan; start; finish = start }
+  | Daily -> Ok { customer; plan; start; finish = start; payment }
   | Weekly ->
       let* finish = add_days 7 in
-      Ok { customer; plan; start; finish }
+      Ok { customer; plan; start; finish; payment }
   | Monthly ->
       let* finish = add_days 30 in
-      Ok { customer; plan; start; finish }
+      Ok { customer; plan; start; finish; payment }
 
 let extend t days =
   let ptime_of_finish = Ptime.of_date (finish t) in
