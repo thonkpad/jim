@@ -1,3 +1,4 @@
 (library
  (name jim)
- (modules customer))
+ (libraries ptime ptime.clock)
+ (modules customer subscription))

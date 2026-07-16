@@ -1,0 +1,31 @@
+type t = {
+  customer : Customer.t;
+  plan : plan;
+  start : Ptime.date;
+  finish : Ptime.date;
+}
+
+and plan = Daily | Weekly | Monthly
+
+let customer t = t.customer
+let plan t = t.plan
+let start t = t.start
+let finish t = t.finish
+
+let make customer plan =
+  let ( let* ) = Result.bind in
+  let now = Ptime_clock.now () in
+  let start = Ptime.to_date now in
+  let add_days days =
+    match Ptime.add_span now (Ptime.Span.v (days, 0L)) with
+    | Some t -> Ok (Ptime.to_date t)
+    | None -> Error "date out of range"
+  in
+  match plan with
+  | Daily -> Ok { customer; plan; start; finish = start }
+  | Weekly ->
+      let* finish = add_days 7 in
+      Ok { customer; plan; start; finish }
+  | Monthly ->
+      let* finish = add_days 30 in
+      Ok { customer; plan; start; finish }
