@@ -12,6 +12,12 @@ let plan t = t.plan
 let start t = t.start
 let finish t = t.finish
 
+let expire_date t =
+  let ptime_of_finish = Ptime.of_date (finish t) in
+  match Ptime.add_span (Option.get ptime_of_finish) (Ptime.Span.v (1, 0L)) with
+  | Some t -> Ptime.to_date t
+  | None -> failwith "couldn't compute expiry date"
+
 let make customer plan =
   let ( let* ) = Result.bind in
   let now = Ptime_clock.now () in
