@@ -35,3 +35,14 @@ let make customer plan =
   | Monthly ->
       let* finish = add_days 30 in
       Ok { customer; plan; start; finish }
+
+let extend t days =
+  let ptime_of_finish = Ptime.of_date (finish t) in
+  let new_finish =
+    match
+      Ptime.add_span (Option.get ptime_of_finish) (Ptime.Span.v (days, 0L))
+    with
+    | Some t -> Ptime.to_date t
+    | None -> failwith "failed to extend subscription"
+  in
+  { t with finish = new_finish }
