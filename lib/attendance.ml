@@ -7,7 +7,7 @@ let is_valid t =
   let finish =
     subscription t |> Subscription.finish |> Ptime.of_date |> Option.get
   in
-  check_in t |> Ptime.is_later ~than:finish |> Bool.not
+  Bool.not (Ptime.is_later (check_in t) ~than:finish)
 
 let make subscription =
   let check_in = Ptime_clock.now () in
