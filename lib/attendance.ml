@@ -4,10 +4,10 @@ let subscription t = t.subscription
 let check_in t = t.check_in
 
 let is_valid t =
-  let expire_date =
-    subscription t |> Subscription.expire_date |> Ptime.of_date |> Option.get
+  let finish =
+    subscription t |> Subscription.finish |> Ptime.of_date |> Option.get
   in
-  Ptime.is_earlier (check_in t) ~than:expire_date
+  check_in t |> Ptime.is_later ~than:finish |> Bool.not
 
 let make subscription =
   let check_in = Ptime_clock.now () in
