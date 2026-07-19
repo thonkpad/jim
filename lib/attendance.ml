@@ -1,4 +1,3 @@
-(* type t = { subscription : Subscription.t; check_in : Ptime.t } *)
 type t =
   | Member of { subscription : Subscription.t; check_in : Ptime.t }
   | Guest of {
