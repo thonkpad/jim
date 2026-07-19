@@ -1,6 +1,6 @@
 type t
-and plan
-and payment
+and plan = Daily | Weekly | Monthly
+and payment = Free | Cash | Gcash
 
 val customer : t -> Customer.t
 val plan : t -> plan

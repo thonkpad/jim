@@ -1,5 +1,5 @@
 type t
-and sex
+and sex = Male | Female
 
 val name : t -> string
 val phone : t -> string option
