@@ -9,17 +9,13 @@ type t = {
 and plan = Daily | Weekly | Monthly
 and payment = Free | Cash | Gcash
 
+type t_error = Cant_extend_sub | Date_out_of_range
+
 let customer t = t.customer
 let plan t = t.plan
 let start t = t.start
 let finish t = t.finish
 let payment t = t.payment
-
-let expire_date t =
-  let ptime_of_finish = Ptime.of_date (finish t) in
-  match Ptime.add_span (Option.get ptime_of_finish) (Ptime.Span.v (1, 0L)) with
-  | Some t -> Ptime.to_date t
-  | None -> failwith "couldn't compute expiry date"
 
 let make customer plan payment =
   let ( let* ) = Result.bind in
@@ -28,7 +24,7 @@ let make customer plan payment =
   let add_days days =
     match Ptime.add_span now (Ptime.Span.v (days, 0L)) with
     | Some t -> Ok (Ptime.to_date t)
-    | None -> Error "date out of range"
+    | None -> Error Date_out_of_range
   in
   match plan with
   | Daily -> Ok { customer; plan; start; finish = start; payment }
@@ -40,12 +36,13 @@ let make customer plan payment =
       Ok { customer; plan; start; finish; payment }
 
 let extend t days =
+  let ( let* ) = Result.bind in
   let ptime_of_finish = Ptime.of_date (finish t) in
-  let new_finish =
+  let* new_finish =
     match
       Ptime.add_span (Option.get ptime_of_finish) (Ptime.Span.v (days, 0L))
     with
-    | Some t -> Ptime.to_date t
-    | None -> failwith "failed to extend subscription"
+    | Some t -> Ok (Ptime.to_date t)
+    | None -> Error Cant_extend_sub
   in
-  { t with finish = new_finish }
+  Ok { t with finish = new_finish }
