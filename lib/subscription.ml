@@ -1,3 +1,5 @@
+let ( let* ) = Result.bind
+
 type t = {
   customer : Customer.t;
   plan : plan;
@@ -18,7 +20,6 @@ let finish t = t.finish
 let payment t = t.payment
 
 let make customer plan payment =
-  let ( let* ) = Result.bind in
   let now = Ptime_clock.now () in
   let start = Ptime.to_date now in
   let add_days days =
@@ -36,7 +37,6 @@ let make customer plan payment =
       Ok { customer; plan; start; finish; payment }
 
 let extend t days =
-  let ( let* ) = Result.bind in
   let ptime_of_finish = Ptime.of_date (finish t) in
   let* new_finish =
     match
