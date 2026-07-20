@@ -1,4 +1,4 @@
 (library
  (name jim)
- (libraries ptime ptime.clock.os)
+ (libraries ptime ptime.clock)
  (modules customer subscription attendance))
