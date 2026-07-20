@@ -19,7 +19,7 @@
  (name jim)
  (synopsis "A short synopsis")
  (description "A longer description")
- (depends ocaml ptime)
+ (depends ocaml ptime ptime.clock.os)
  (tags
   ("add topics" "to describe" your project)))
 
