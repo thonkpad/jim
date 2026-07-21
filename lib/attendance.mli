@@ -1,6 +1,6 @@
 type t
 
-val customer : t -> Customer.t
+val guest : t -> Customer.t option
 val subscription : t -> Subscription.t
 val check_in : t -> Ptime.t
 val is_valid : t -> bool

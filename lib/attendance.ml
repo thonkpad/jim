@@ -6,9 +6,7 @@ type t =
       check_in : Ptime.t;
     }
 
-let customer = function
-  | Member { subscription } -> Subscription.customer subscription
-  | Guest { customer } -> customer
+let guest = function Member _ -> None | Guest { customer } -> Some customer
 
 let subscription = function
   | Member { subscription } | Guest { subscription } -> subscription
