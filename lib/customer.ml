@@ -1,11 +1,9 @@
-open Util
-
 type t = {
   name : string;
   phone : string option;
   sex : sex;
   guardian : t option;
-  register_date : Date.t;
+  register_date : Ptime.date; [@printer Util.pp_date]
 }
 [@@deriving show]
 

@@ -1,12 +1,10 @@
 let ( let* ) = Result.bind
 
-open Util
-
 type t = {
   customer : Customer.t;
   plan : plan;
-  start : Date.t;
-  finish : Date.t;
+  start : Ptime.date; [@printer Util.pp_date]
+  finish : Ptime.date; [@printer Util.pp_date]
   payment : payment;
 }
 [@@deriving show]
