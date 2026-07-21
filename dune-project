@@ -19,7 +19,7 @@
  (name jim)
  (synopsis "A short synopsis")
  (description "A longer description")
- (depends ocaml dune ptime (alcotest :with-test))
+ (depends ocaml dune ptime (alcotest :with-test) ppx_deriving)
  (tags
   ("add topics" "to describe" your project)))
 

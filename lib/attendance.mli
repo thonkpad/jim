@@ -1,5 +1,7 @@
 type t
 
+val pp : Format.formatter -> t -> unit
+val show : t -> string
 val guest : t -> Customer.t option
 val subscription : t -> Subscription.t
 val check_in : t -> Ptime.t

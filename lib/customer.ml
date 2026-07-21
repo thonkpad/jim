@@ -1,10 +1,13 @@
+open Util
+
 type t = {
   name : string;
   phone : string option;
   sex : sex;
   guardian : t option;
-  register_date : Ptime.date;
+  register_date : Date.t;
 }
+[@@deriving show]
 
 and sex = Male | Female
 

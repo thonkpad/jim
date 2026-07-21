@@ -1,12 +1,15 @@
 let ( let* ) = Result.bind
 
+open Util
+
 type t = {
   customer : Customer.t;
   plan : plan;
-  start : Ptime.date;
-  finish : Ptime.date;
+  start : Date.t;
+  finish : Date.t;
   payment : payment;
 }
+[@@deriving show]
 
 and plan = Daily | Weekly | Monthly
 and payment = Free | Cash | Gcash

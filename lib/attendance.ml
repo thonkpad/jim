@@ -5,6 +5,7 @@ type t =
       subscription : Subscription.t;
       check_in : Ptime.t;
     }
+[@@deriving show]
 
 let guest = function Member _ -> None | Guest { customer } -> Some customer
 
