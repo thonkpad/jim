@@ -20,13 +20,15 @@ let start t = t.start
 let finish t = t.finish
 let payment t = t.payment
 
-let make customer plan payment =
-  let now = Ptime_clock.now () in
-  let start = Ptime.to_date now in
+let make customer plan start payment =
   let add_days days =
-    match Ptime.add_span now (Ptime.Span.v (days, 0L)) with
-    | Some t -> Ok (Ptime.to_date t)
+    let start_t = Ptime.of_date start in
+    match start_t with
     | None -> Error Date_out_of_range
+    | Some t -> (
+        match Ptime.add_span t (Ptime.Span.v (days, 0L)) with
+        | Some t' -> Ok (Ptime.to_date t')
+        | None -> Error Date_out_of_range)
   in
   match plan with
   | Daily -> Ok { customer; plan; start; finish = start; payment }

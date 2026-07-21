@@ -15,6 +15,5 @@ let sex t = t.sex
 let guardian t = t.guardian
 let register_date t = t.register_date
 
-let make name phone sex guardian =
-  let register_date = Ptime.to_date (Ptime_clock.now ()) in
+let make name phone sex guardian register_date =
   { name; phone; sex; guardian; register_date }

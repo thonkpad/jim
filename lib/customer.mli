@@ -10,4 +10,4 @@ val phone : t -> string option
 val sex : t -> sex
 val guardian : t -> t option
 val register_date : t -> Ptime.date
-val make : string -> string option -> sex -> t option -> t
+val make : string -> string option -> sex -> t option -> Ptime.date -> t
