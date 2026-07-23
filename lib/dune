@@ -1,5 +1,5 @@
 (library
  (name jim)
  (libraries ptime ptime.clock)
- (modules customer subscription attendance util)
+ (modules customer subscription attendance util product)
  (preprocess (pps ppx_deriving.show ppx_deriving.eq)))
