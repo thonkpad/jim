@@ -1,4 +1,6 @@
 type t = { name : string; price : int; category : category; active : bool }
+[@@deriving show]
+
 and category = Food | Supplement
 
 let name t = t.name

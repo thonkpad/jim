@@ -1,6 +1,10 @@
 type t
 and category = Food | Supplement
 
+val pp : Format.formatter -> t -> unit
+val show : t -> string
+val pp_category : Format.formatter -> category -> unit
+val show_category : category -> string
 val name : t -> string
 val price : t -> int
 val category : t -> category
