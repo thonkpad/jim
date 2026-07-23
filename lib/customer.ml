@@ -3,9 +3,9 @@ type t = {
   phone : string option;
   sex : sex;
   guardian : t option;
-  register_date : Ptime.date; [@printer Util.pp_date] [@equal Util.eq_date]
+  register_date : Ptime.date; [@printer Util.pp_date]
 }
-[@@deriving show, eq]
+[@@deriving show]
 
 and sex = Male | Female
 
