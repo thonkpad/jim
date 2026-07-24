@@ -1,30 +1,27 @@
 open Jim.Customer
 
-module To_test = struct
+module John = struct
   let name = "John Doe"
   let phone = Some "67"
   let sex = Male
   let guardian = None
   let register_date = (2026, 7, 21)
-  let john = make ~register_date name phone ~sex ~guardian
+  let t = make ~register_date name phone ~sex ~guardian
 end
 
-let test_name () =
-  Alcotest.(check string) "same name" To_test.name (name To_test.john)
+let test_name () = Alcotest.(check string) "same name" John.name (name John.t)
 
 let test_phone () =
-  Alcotest.(check (option string))
-    "same phone" To_test.phone (phone To_test.john)
+  Alcotest.(check (option string)) "same phone" John.phone (phone John.t)
 
-let test_sex () = Alcotest.(check bool) "same sex" true (sex To_test.john = Male)
+let test_sex () = Alcotest.(check bool) "same sex" true (sex John.t = Male)
 
 let test_guardian () =
-  Alcotest.(check bool) "same no guardian" true (guardian To_test.john = None)
+  Alcotest.(check bool) "same no guardian" true (guardian John.t = None)
 
 let test_register_date () =
   Alcotest.(check (triple int int int))
-    "same register_date" (2026, 7, 21)
-    (register_date To_test.john)
+    "same register_date" (2026, 7, 21) (register_date John.t)
 
 let () =
   let open Alcotest in
