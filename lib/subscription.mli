@@ -15,5 +15,12 @@ val plan : t -> plan
 val start : t -> Ptime.date
 val finish : t -> Ptime.date
 val payment : t -> payment
-val make : Customer.t -> plan -> Ptime.date -> payment -> (t, t_error) result
+
+val make :
+  ?start:Ptime.date ->
+  Customer.t ->
+  plan:plan ->
+  payment:payment ->
+  (t, t_error) result
+
 val extend : t -> int -> (t, t_error) result

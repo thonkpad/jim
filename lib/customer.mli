@@ -11,4 +11,11 @@ val sex : t -> sex
 val guardian : t -> t option
 val register_date : t -> Ptime.date
 val is_circular : t -> bool
-val make : string -> string option -> sex -> t option -> Ptime.date -> t
+
+val make :
+  ?register_date:Ptime.date ->
+  string ->
+  string option ->
+  sex:sex ->
+  guardian:t option ->
+  t

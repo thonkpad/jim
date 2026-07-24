@@ -11,4 +11,4 @@ val category : t -> category
 val active : t -> bool
 val update_price : t -> Money.t -> t
 val flip_active : t -> t
-val make : string -> Money.t -> category -> bool -> t
+val make : ?active:bool -> string -> Money.t -> category:category -> t

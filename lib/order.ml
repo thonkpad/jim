@@ -9,4 +9,6 @@ let total_cost t =
   List.fold_left (fun acc p -> acc + Product.price p) 0 (products t)
 
 let change t n = total_cost t - n
-let make products order_time satisfied = { products; order_time; satisfied }
+
+let make ?(order_time = Ptime_clock.now ()) products satisfied =
+  { products; order_time; satisfied }

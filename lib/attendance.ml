@@ -22,7 +22,8 @@ let is_valid = function
              ((fun x -> Subscription.finish x |> Ptime.of_date |> Option.get)
                 subscription)
 
-let make_member subscription check_in = Member { subscription; check_in }
+let make_member ?(check_in = Ptime_clock.now ()) subscription =
+  Member { subscription; check_in }
 
-let make_guest customer subscription check_in =
+let make_guest ?(check_in = Ptime_clock.now ()) customer subscription =
   Guest { customer; subscription; check_in }

@@ -7,4 +7,4 @@ val order_time : t -> Ptime.t
 val satisfied : t -> bool
 val total_cost : t -> Money.t
 val change : t -> Money.t -> Money.t
-val make : Product.t list -> Ptime.t -> bool -> t
+val make : ?order_time:Ptime.t -> Product.t list -> bool -> t

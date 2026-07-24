@@ -20,7 +20,7 @@ let start t = t.start
 let finish t = t.finish
 let payment t = t.payment
 
-let make customer plan start payment =
+let make ?(start = Util.today) customer ~plan ~payment =
   let add_days days =
     let start_t = Ptime.of_date start in
     match start_t with

@@ -16,5 +16,5 @@ let guardian t = t.guardian
 let register_date t = t.register_date
 let is_circular t = match guardian t with Some t' -> t = t' | None -> false
 
-let make name phone sex guardian register_date =
+let make ?(register_date = Util.today) name phone ~sex ~guardian =
   { name; phone; sex; guardian; register_date }
