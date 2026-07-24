@@ -6,7 +6,7 @@ module To_test = struct
   let sex = Male
   let guardian = None
   let register_date = (2026, 7, 21)
-  let john = make name phone sex guardian register_date
+  let john = make ~register_date name phone ~sex ~guardian
 end
 
 let test_name () =
