@@ -1,4 +1,4 @@
-type t = { name : string; price : int; category : category; active : bool }
+type t = { name : string; price : Money.t; category : category; active : bool }
 [@@deriving show]
 
 and category = Food | Supplement
