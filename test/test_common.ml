@@ -1,0 +1,41 @@
+open Jim
+
+let john =
+  let name = "John Doe" in
+  let phone = Some "67" in
+  let sex = Customer.Male in
+  let guardian = None in
+  let register_date = (2026, 7, 21) in
+
+  let t =
+    match Customer.make ~register_date name phone ~sex ~guardian with
+    | Ok t -> t
+    | Error _ -> Alcotest.fail "John fixture should construct successfully"
+  in
+  t
+
+let jane =
+  let name = "Jane Doe" in
+  let phone = Some "69" in
+  let sex = Customer.Female in
+  let guardian = Some john in
+  let register_date = (2026, 7, 24) in
+
+  let t =
+    match Customer.make ~register_date name phone ~sex ~guardian with
+    | Ok t -> t
+    | Error _ -> Alcotest.fail "Jane fixture should construct successfully"
+  in
+  t
+
+let monthly_sub =
+  let customer = john in
+  let plan = Subscription.Monthly in
+  let start = (2026, 7, 29) in
+  let payment = Subscription.Cash in
+  let t =
+    match Subscription.make ~start customer ~plan ~payment with
+    | Ok t -> t
+    | Error _ -> Alcotest.fail "monthly_sub should construct successfully"
+  in
+  t
