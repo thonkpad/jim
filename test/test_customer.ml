@@ -6,7 +6,11 @@ module John = struct
   let sex = Male
   let guardian = None
   let register_date = (2026, 7, 21)
-  let t = make ~register_date name phone ~sex ~guardian
+
+  let t =
+    match make ~register_date name phone ~sex ~guardian with
+    | Ok t -> t
+    | Error _ -> Alcotest.fail "John fixture should construct successfully"
 end
 
 module Jane = struct
@@ -15,7 +19,11 @@ module Jane = struct
   let sex = Female
   let guardian = Some John.t
   let register_date = (2026, 7, 24)
-  let t = make ~register_date name phone ~sex ~guardian
+
+  let t =
+    match make ~register_date name phone ~sex ~guardian with
+    | Ok t -> t
+    | Error _ -> Alcotest.fail "Jane fixture should construct successfully"
 end
 
 let test_name () = Alcotest.(check string) "same name" John.name (name John.t)

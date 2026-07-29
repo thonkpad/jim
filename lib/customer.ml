@@ -9,6 +9,8 @@ type t = {
 
 and sex = Male | Female
 
+type t_error = Empty_name | Circular_guardian
+
 let name t = t.name
 let phone t = t.phone
 let sex t = t.sex
@@ -17,4 +19,7 @@ let register_date t = t.register_date
 let is_circular t = match guardian t with Some t' -> t = t' | None -> false
 
 let make ?(register_date = Util.today) name phone ~sex ~guardian =
-  { name; phone; sex; guardian; register_date }
+  let ( let* ) = Result.bind in
+  let* () = if String.is_empty name then Error Empty_name else Ok () in
+  let t = { name; phone; sex; guardian; register_date } in
+  if is_circular t then Error Circular_guardian else Ok t

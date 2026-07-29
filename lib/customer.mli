@@ -1,10 +1,23 @@
-type t
+type t = {
+  name : string;
+  phone : string option;
+  sex : sex;
+  guardian : t option;
+  register_date : Ptime.date;
+}
+
 and sex = Male | Female
 
-val pp : Format.formatter -> t -> unit
-val show : t -> string
-val pp_sex : Format.formatter -> sex -> unit
-val show_sex : sex -> string
+val pp : Format.formatter -> t -> Ppx_deriving_runtime.unit
+val show : t -> Ppx_deriving_runtime.string
+
+val pp_sex :
+  Ppx_deriving_runtime.Format.formatter -> sex -> Ppx_deriving_runtime.unit
+
+val show_sex : sex -> Ppx_deriving_runtime.string
+
+type t_error = Empty_name | Circular_guardian
+
 val name : t -> string
 val phone : t -> string option
 val sex : t -> sex
@@ -18,4 +31,4 @@ val make :
   string option ->
   sex:sex ->
   guardian:t option ->
-  t
+  (t, t_error) result
