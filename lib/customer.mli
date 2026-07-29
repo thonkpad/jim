@@ -18,6 +18,8 @@ val show_sex : sex -> Ppx_deriving_runtime.string
 
 type t_error = Empty_name | Circular_guardian
 
+val pp_t_error : Format.formatter -> t_error -> unit
+val show_t_error : t_error -> string
 val name : t -> string
 val phone : t -> string option
 val sex : t -> sex

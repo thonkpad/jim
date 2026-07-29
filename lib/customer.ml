@@ -9,7 +9,7 @@ type t = {
 
 and sex = Male | Female
 
-type t_error = Empty_name | Circular_guardian
+type t_error = Empty_name | Circular_guardian [@@deriving show]
 
 let name t = t.name
 let phone t = t.phone
