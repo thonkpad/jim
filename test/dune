@@ -4,6 +4,6 @@
  (libraries jim alcotest))
 
 (tests
- (names test_jim test_customer)
- (modules test_jim test_customer)
+ (names test_jim test_customer test_subscription)
+ (modules test_jim test_customer test_subscription)
  (libraries jim alcotest test_common))
