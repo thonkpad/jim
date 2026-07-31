@@ -50,11 +50,32 @@ let attendance_john_member =
   let t = Attendance.make_member ~check_in subscription in
   t
 
+let attendance_john_member_invalid =
+  let subscription = monthly_sub in
+  let check_in =
+    match Ptime.of_date_time ((2026, 9, 11), ((16, 50, 0), 0)) with
+    | Some t -> t
+    | None -> Alcotest.fail "bad Ptime.t instance"
+  in
+  let t = Attendance.make_member ~check_in subscription in
+  t
+
 let attendance_jane_guest =
   let customer = jane in
   let subscription = monthly_sub in
   let check_in =
     match Ptime.of_date_time ((2026, 7, 30), ((16, 50, 0), 0)) with
+    | Some t -> t
+    | None -> Alcotest.fail "bad Ptime.t instance"
+  in
+  let t = Attendance.make_guest ~check_in customer subscription in
+  t
+
+let attendance_jane_guest_invalid =
+  let customer = jane in
+  let subscription = monthly_sub in
+  let check_in =
+    match Ptime.of_date_time ((2026, 9, 11), ((16, 50, 0), 0)) with
     | Some t -> t
     | None -> Alcotest.fail "bad Ptime.t instance"
   in

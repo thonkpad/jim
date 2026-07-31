@@ -1,5 +1,5 @@
 type t = { name : string; price : Money.t; category : category; active : bool }
-[@@deriving show]
+[@@deriving show, eq]
 
 and category = Food | Supplement
 

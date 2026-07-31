@@ -1,5 +1,5 @@
 type t = { products : Product.t list; order_time : Ptime.t; satisfied : bool }
-[@@deriving show]
+[@@deriving show, eq]
 
 let products t = t.products
 let order_time t = t.order_time

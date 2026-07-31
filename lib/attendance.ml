@@ -5,7 +5,7 @@ type t =
       subscription : Subscription.t;
       check_in : Ptime.t;
     }
-[@@deriving show]
+[@@deriving show, eq]
 
 type t_error = Invalid_check_in [@@deriving show]
 

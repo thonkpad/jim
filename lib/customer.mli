@@ -15,6 +15,8 @@ val pp_sex :
   Ppx_deriving_runtime.Format.formatter -> sex -> Ppx_deriving_runtime.unit
 
 val show_sex : sex -> Ppx_deriving_runtime.string
+val equal : t -> t -> bool
+val equal_sex : sex -> sex -> bool
 
 type t_error = Empty_name | Circular_guardian
 

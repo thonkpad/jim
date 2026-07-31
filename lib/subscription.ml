@@ -3,11 +3,11 @@ let ( let* ) = Result.bind
 type t = {
   customer : Customer.t;
   plan : plan;
-  start : Ptime.date; [@printer Util.pp_date]
-  finish : Ptime.date; [@printer Util.pp_date]
+  start : Ptime.date; [@printer Util.pp_date] [@equal Util.equal_date]
+  finish : Ptime.date; [@printer Util.pp_date] [@equal Util.equal_date]
   payment : payment;
 }
-[@@deriving show]
+[@@deriving show, eq]
 
 and plan = Daily | Weekly | Monthly
 and payment = Free | Cash | Gcash
