@@ -1,5 +1,9 @@
 open Jim
 
+let customer_testable = Jim.Customer.(Alcotest.testable pp equal)
+let subscription_testable = Jim.Subscription.(Alcotest.testable pp equal)
+let attendance_testable = Jim.Attendance.(Alcotest.testable pp equal)
+
 let john =
   let name = "John Doe" in
   let phone = Some "67" in
