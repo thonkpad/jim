@@ -3,7 +3,7 @@ open Test_common
 
 let test_customer () =
   let open Jim.Customer in
-  Alcotest.(check string) "its john" "John Doe" (customer monthly_sub |> name)
+  Alcotest.(check customer_testable) "its john" john (customer monthly_sub)
 
 let test_plan () =
   Alcotest.(check string)
