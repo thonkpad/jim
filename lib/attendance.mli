@@ -2,6 +2,7 @@ type t
 
 val pp : Format.formatter -> t -> unit
 val show : t -> string
+val equal : t -> t -> Ppx_deriving_runtime.bool
 
 type t_error = Invalid_check_in
 
