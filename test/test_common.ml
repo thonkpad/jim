@@ -1,5 +1,6 @@
 open Jim
 
+let ptime_testable = Alcotest.testable Ptime.pp Ptime.equal
 let customer_testable = Jim.Customer.(Alcotest.testable pp equal)
 let subscription_testable = Jim.Subscription.(Alcotest.testable pp equal)
 let attendance_testable = Jim.Attendance.(Alcotest.testable pp equal)
@@ -51,8 +52,7 @@ let attendance_john_member =
     | Some t -> t
     | None -> Alcotest.fail "bad Ptime.t instance"
   in
-  let t = Attendance.make_member ~check_in subscription in
-  t
+  Attendance.make_member ~check_in subscription
 
 let attendance_john_member_invalid =
   let subscription = monthly_sub in
@@ -61,8 +61,7 @@ let attendance_john_member_invalid =
     | Some t -> t
     | None -> Alcotest.fail "bad Ptime.t instance"
   in
-  let t = Attendance.make_member ~check_in subscription in
-  t
+  Attendance.make_member ~check_in subscription
 
 let attendance_jane_guest =
   let customer = jane in
@@ -72,8 +71,7 @@ let attendance_jane_guest =
     | Some t -> t
     | None -> Alcotest.fail "bad Ptime.t instance"
   in
-  let t = Attendance.make_guest ~check_in customer subscription in
-  t
+  Attendance.make_guest ~check_in customer subscription
 
 let attendance_jane_guest_invalid =
   let customer = jane in
@@ -83,5 +81,4 @@ let attendance_jane_guest_invalid =
     | Some t -> t
     | None -> Alcotest.fail "bad Ptime.t instance"
   in
-  let t = Attendance.make_guest ~check_in customer subscription in
-  t
+  Attendance.make_guest ~check_in customer subscription
