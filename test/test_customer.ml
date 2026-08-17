@@ -12,7 +12,9 @@ let test_guardian_none () =
   Alcotest.(check bool) "same no guardian" true (guardian john = None)
 
 let test_guardian_some () =
-  Alcotest.(check bool) "john guardian of jane" true (guardian jane = Some john)
+  Alcotest.(check customer_testable)
+    "john guardian of jane" john
+    (guardian jane |> Option.get)
 
 let test_register_date () =
   Alcotest.(check (triple int int int))
