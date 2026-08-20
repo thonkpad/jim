@@ -5,6 +5,15 @@ type t = {
   guardian : t option;
   register_date : Ptime.date;
 }
+(** The type for customers.
+
+    A customer is a record with a mandatory [name], an optional [phone] number,
+    their [sex], and the date of their registry [register_date].
+
+    Additionally, if the customer is a minor an adult [guardian] must be
+    specified which is another instance of [Customer.t].
+
+    Instances of [Customer.t] must be created with [Customer.make]. *)
 
 and sex = Male | Female
 
@@ -27,7 +36,10 @@ val phone : t -> string option
 val sex : t -> sex
 val guardian : t -> t option
 val register_date : t -> Ptime.date
+
 val is_circular : t -> bool
+(** Returns [true] if the [Customer.t] instance references itself in the
+    [guardian] field. *)
 
 val make :
   ?register_date:Ptime.date ->
@@ -36,3 +48,14 @@ val make :
   sex:sex ->
   guardian:t option ->
   (t, t_error) result
+(** [make ?register_date name phone ~sex ~guardian] creates an instance of
+    [Customer.t].
+
+    If no date is specified, [register_date] defaults to today.
+
+    If [name] is an empty string, the function throws [Errpr Empty_name].
+
+    Returns [Error Circular_guardian] when [guardian] is the person being
+    created itself.
+
+    Otherwise, returns [Ok t]. *)
