@@ -19,6 +19,7 @@ let plan t = t.plan
 let start t = t.start
 let finish t = t.finish
 let payment t = t.payment
+let find ts c = List.find_opt (fun x -> Customer.equal c (customer x)) ts
 
 let make ?(start = Util.today) customer ~plan ~payment =
   let add_days days =
