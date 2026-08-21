@@ -53,7 +53,7 @@ val make :
 
     If no date is specified, [register_date] defaults to today.
 
-    If [name] is an empty string, the function throws [Errpr Empty_name].
+    If [name] is an empty string, the function throws [Error Empty_name].
 
     Returns [Error Circular_guardian] when [guardian] is the person being
     created itself.
