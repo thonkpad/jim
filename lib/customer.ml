@@ -10,10 +10,11 @@ type t = {
 
 and sex = Male | Female
 
-type t_error = Empty_name | Circular_guardian [@@deriving show]
+type t_error = Empty_name | Circular_guardian | No_contact [@@deriving show]
 
 let name t = t.name
 let phone t = t.phone
+let email t = t.email
 let sex t = t.sex
 let guardian t = t.guardian
 let birthdate t = t.birthdate
