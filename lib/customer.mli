@@ -21,12 +21,13 @@ val show_sex : sex -> Ppx_deriving_runtime.string
 val equal : t -> t -> bool
 val equal_sex : sex -> sex -> bool
 
-type t_error = Empty_name | Circular_guardian
+type t_error = Empty_name | Circular_guardian | No_contact
 
 val pp_t_error : Format.formatter -> t_error -> unit
 val show_t_error : t_error -> string
 val name : t -> string
 val phone : t -> string option
+val email : t -> string option
 val sex : t -> sex
 val guardian : t -> t option
 val register_date : t -> Ptime.date
@@ -44,6 +45,7 @@ val make :
   ?register_date:Ptime.date ->
   string ->
   string option ->
+  string option ->
   sex:sex ->
   guardian:t option ->
   Ptime.date ->
@@ -55,7 +57,8 @@ val make :
 
     If [name] is an empty string, the function throws [Error Empty_name].
 
-    Returns [Error Circular_guardian] when [guardian] is the person being
-    created itself.
+    Returns [Error No_contact] if both [phone] and [email] are [None]. Returns
+    [Error Circular_guardian] when [guardian] is the person being created
+    itself.
 
     Otherwise, returns [Ok t]. *)
