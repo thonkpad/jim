@@ -57,8 +57,9 @@ val make :
 
     If [name] is an empty string, the function throws [Error Empty_name].
 
-    Returns [Error No_contact] if both [phone] and [email] are [None]. Returns
-    [Error Circular_guardian] when [guardian] is the person being created
-    itself.
+    Returns [Error No_contact] if both [phone] and [email] are [None].
+
+    Returns [Error Circular_guardian] when [guardian] is the person being
+    created itself.
 
     Otherwise, returns [Ok t]. *)
