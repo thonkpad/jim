@@ -36,6 +36,11 @@ val phone : t -> string option
 val sex : t -> sex
 val guardian : t -> t option
 val register_date : t -> Ptime.date
+val birthdate : t -> Ptime.date
+
+val age : ?today:Ptime.date -> t -> int
+(** Derives the age of the customer their [birthdate] and a given [Ptime.date]
+    that defaults to [Util.today]. *)
 
 val is_circular : t -> bool
 (** Returns [true] if the [Customer.t] instance references itself in the
