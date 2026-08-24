@@ -1,6 +1,7 @@
 type t = {
   name : string;
   phone : string option;
+  email : string option;
   sex : sex;
   guardian : t option;
   birthdate : Ptime.date; [@printer Util.pp_date] [@equal Util.equal_date]
@@ -29,8 +30,13 @@ let age ?(today = Util.today) t =
 
 let is_circular t = match guardian t with Some t' -> t = t' | None -> false
 
-let make ?(register_date = Util.today) name phone ~sex ~guardian birthdate =
+let make ?(register_date = Util.today) name phone email ~sex ~guardian birthdate
+    =
   let ( let* ) = Result.bind in
   let* () = if String.is_empty name then Error Empty_name else Ok () in
-  let t = { name; phone; sex; guardian; register_date; birthdate } in
+  let* () =
+    if Option.is_none phone && Option.is_none email then Error No_contact
+    else Ok ()
+  in
+  let t = { name; phone; email; sex; guardian; register_date; birthdate } in
   if is_circular t then Error Circular_guardian else Ok t
