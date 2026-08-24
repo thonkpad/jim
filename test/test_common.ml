@@ -8,12 +8,15 @@ let attendance_testable = Jim.Attendance.(Alcotest.testable pp equal)
 let john =
   let name = "John Doe" in
   let phone = Some "67" in
+  let email = Some "johndoe@prageru.edu" in
   let sex = Customer.Male in
   let guardian = None in
   let register_date = (2026, 7, 21) in
   let birthdate = (2001, 11, 23) in
   let t =
-    match Customer.make ~register_date name phone ~sex ~guardian birthdate with
+    match
+      Customer.make ~register_date name phone email ~sex ~guardian birthdate
+    with
     | Ok t -> t
     | Error _ -> Alcotest.fail "John fixture should construct successfully"
   in
@@ -22,12 +25,15 @@ let john =
 let jane =
   let name = "Jane Doe" in
   let phone = Some "69" in
+  let email = None in
   let sex = Customer.Female in
   let guardian = Some john in
   let register_date = (2026, 7, 24) in
   let birthdate = (1998, 1, 3) in
   let t =
-    match Customer.make ~register_date name phone ~sex ~guardian birthdate with
+    match
+      Customer.make ~register_date name phone email ~sex ~guardian birthdate
+    with
     | Ok t -> t
     | Error _ -> Alcotest.fail "Jane fixture should construct successfully"
   in
