@@ -1,10 +1,4 @@
-type t = {
-  name : string;
-  phone : string option;
-  sex : sex;
-  guardian : t option;
-  register_date : Ptime.date;
-}
+type t
 (** The type for customers.
 
     A customer is a record with a mandatory [name], an optional [phone] number,
@@ -52,9 +46,10 @@ val make :
   string option ->
   sex:sex ->
   guardian:t option ->
+  Ptime.date ->
   (t, t_error) result
-(** [make ?register_date name phone ~sex ~guardian] creates an instance of
-    [Customer.t].
+
+(** [Customer.make] creates an instance of [Customer.t].
 
     If no date is specified, [register_date] defaults to today.
 
