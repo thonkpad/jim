@@ -11,9 +11,9 @@ let john =
   let sex = Customer.Male in
   let guardian = None in
   let register_date = (2026, 7, 21) in
-
+  let birthdate = (2001, 11, 23) in
   let t =
-    match Customer.make ~register_date name phone ~sex ~guardian with
+    match Customer.make ~register_date name phone ~sex ~guardian birthdate with
     | Ok t -> t
     | Error _ -> Alcotest.fail "John fixture should construct successfully"
   in
@@ -25,9 +25,9 @@ let jane =
   let sex = Customer.Female in
   let guardian = Some john in
   let register_date = (2026, 7, 24) in
-
+  let birthdate = (1998, 1, 3) in
   let t =
-    match Customer.make ~register_date name phone ~sex ~guardian with
+    match Customer.make ~register_date name phone ~sex ~guardian birthdate with
     | Ok t -> t
     | Error _ -> Alcotest.fail "Jane fixture should construct successfully"
   in
