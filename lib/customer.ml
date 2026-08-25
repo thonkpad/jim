@@ -11,7 +11,8 @@ type t = {
 
 and sex = Male | Female
 
-type t_error = Empty_name | Circular_guardian | No_contact [@@deriving show]
+type t_error = Empty_name | Circular_guardian | No_contact | Invalid_email
+[@@deriving show]
 
 let name t = t.name
 let phone t = t.phone
@@ -28,6 +29,12 @@ let age ?(today = Util.today) t =
   let age = ty - by in
   if (tm, td) < (bm, bd) then age - 1 else age
 
+let parse_email email =
+  let regex =
+    Re.Perl.re "^[a-zA-Z0-9.$_!+-]+@[a-zA-Z0-9-]+\\.[a-z]{2,3}$" |> Re.compile
+  in
+  Re.execp regex email
+
 let is_circular t = match guardian t with Some t' -> t = t' | None -> false
 
 let make ?(register_date = Util.today) name phone email ~sex ~guardian birthdate
@@ -37,6 +44,11 @@ let make ?(register_date = Util.today) name phone email ~sex ~guardian birthdate
   let* () =
     if Option.is_none phone && Option.is_none email then Error No_contact
     else Ok ()
+  in
+  let* () =
+    match email with
+    | Some email when not (parse_email email) -> Error Invalid_email
+    | _ -> Ok ()
   in
   let t = { name; phone; email; sex; guardian; register_date; birthdate } in
   if is_circular t then Error Circular_guardian else Ok t
