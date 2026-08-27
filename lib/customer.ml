@@ -1,3 +1,4 @@
+(* TODO: Refactor [Customer.t] into a composite record type. *)
 type t = {
   name : string;
   phone : string option;
@@ -23,8 +24,7 @@ let birthdate t = t.birthdate
 let register_date t = t.register_date
 
 let age ?(today = Util.today) t =
-  let birthdate' = birthdate t in
-  let by, bm, bd = birthdate' in
+  let by, bm, bd = birthdate t in
   let ty, tm, td = today in
   let age = ty - by in
   if (tm, td) < (bm, bd) then age - 1 else age
