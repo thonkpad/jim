@@ -7,13 +7,11 @@ module Personal : sig
   val show_sex : sex -> string
   val equal_sex : sex -> sex -> bool
 
-  type t
+  type t [@@deriving show, eq]
 
   val pp : Format.formatter -> t -> unit
   val show : t -> string
   val equal : t -> t -> bool
-  val pp_error : Format.formatter -> error -> unit
-  val show_error : error -> string
 
   val make :
     name:string ->
@@ -30,13 +28,11 @@ module Personal : sig
 end
 
 module Contact : sig
-  type t
+  type t [@@deriving show, eq]
 
   val pp : Format.formatter -> t -> unit
   val show : t -> string
   val equal : t -> t -> bool
-  val pp_error : Format.formatter -> error -> unit
-  val show_error : error -> string
   val parse_email : string -> bool
   val make : phone:string option -> email:string option -> (t, error) result
   val phone : t -> string option
@@ -87,6 +83,7 @@ val make :
   ?register_date:Ptime.date ->
   unit ->
   (t, error) result
+
 (** [make ~personal ~contact ()] creates an instance of [Customer.t].
 
     [register_date] defaults to [Util.today] when not specified.
