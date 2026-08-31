@@ -1,4 +1,3 @@
-(* TODO: Refactor [Customer.t] into a composite record type. *)
 module Personal = struct
   type sex = Male | Female [@@deriving show, eq]
 
@@ -42,7 +41,7 @@ module Contact = struct
     in
     let* () =
       match email with
-      | Some email when not (parse_email email) -> Error invalid_email
+      | Some email when not (parse_email email) -> Error Invalid_email
       | _ -> Ok ()
     in
     Ok { phone; email }
