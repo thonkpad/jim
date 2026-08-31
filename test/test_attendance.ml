@@ -24,7 +24,7 @@ let test_member_invalid () =
 
 let test_guest_customer () =
   Alcotest.(check customer_testable)
-    "its jane" jane
+    "its jane" (jane |> Result.get_ok)
     (attendance_jane_guest |> Result.get_ok |> guest |> Option.get)
 
 let test_guest_subscription () =
