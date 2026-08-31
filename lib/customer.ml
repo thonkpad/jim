@@ -37,7 +37,7 @@ module Contact = struct
     in
     Re.execp regex email
 
-  let make ~phone ~email =
+  let make ~phone ~email () =
     let ( let* ) = Result.bind in
     let* () =
       if Option.is_none phone && Option.is_none email then Error No_contact

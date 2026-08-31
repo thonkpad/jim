@@ -34,12 +34,15 @@ module Contact : sig
   val show : t -> string
   val equal : t -> t -> bool
   val parse_email : string -> bool
-  val make : phone:string option -> email:string option -> (t, error) result
+
+  val make :
+    phone:string option -> email:string option -> unit -> (t, error) result
+
   val phone : t -> string option
   val email : t -> string option
 end
 
-type t
+type t [@@deriving show, eq]
 (** The type for customers.
 
     A customer consists of their [Personal.t], [Contact.t], optional [guardian],
