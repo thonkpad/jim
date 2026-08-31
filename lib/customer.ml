@@ -1,3 +1,11 @@
+type error =
+  | Empty_name
+  | No_contact
+  | Invalid_email
+  | Invalid_phone
+  | Circular_guardian
+[@@deriving show]
+
 module Personal = struct
   type sex = Male | Female [@@deriving show, eq]
 
@@ -8,8 +16,6 @@ module Personal = struct
     photo : string option;
   }
   [@@deriving show, eq]
-
-  type error = Empty_name [@@deriving show]
 
   let make ~name ~sex ~birthdate ?photo () =
     if String.is_empty name then Error Empty_name
@@ -24,8 +30,6 @@ end
 module Contact = struct
   type t = { phone : string option; email : string option }
   [@@deriving show, eq]
-
-  type error = No_contact | Invalid_email | Invalid_phone [@@deriving show]
 
   let parse_email email =
     let regex =
@@ -57,8 +61,6 @@ type t = {
   register_date : Ptime.date; [@printer Util.pp_date] [@equal Util.equal_date]
 }
 [@@deriving show, eq]
-
-type error = Circular_guardian [@@deriving show]
 
 let personal t = t.personal
 let contact t = t.contact

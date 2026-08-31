@@ -1,3 +1,5 @@
+type error [@@deriving show]
+
 module Personal : sig
   type sex = Male | Female
 
@@ -10,9 +12,6 @@ module Personal : sig
   val pp : Format.formatter -> t -> unit
   val show : t -> string
   val equal : t -> t -> bool
-
-  type error = Empty_name
-
   val pp_error : Format.formatter -> error -> unit
   val show_error : error -> string
 
@@ -36,9 +35,6 @@ module Contact : sig
   val pp : Format.formatter -> t -> unit
   val show : t -> string
   val equal : t -> t -> bool
-
-  type error = No_contact | Invalid_email | Invalid_phone
-
   val pp_error : Format.formatter -> error -> unit
   val show_error : error -> string
   val parse_email : string -> bool
@@ -61,8 +57,6 @@ type t
 val pp : Format.formatter -> t -> unit
 val show : t -> string
 val equal : t -> t -> bool
-
-type error = Circular_guardian [@@deriving show]
 
 val personal : t -> Personal.t
 (** Returns the customer's personal information. *)
