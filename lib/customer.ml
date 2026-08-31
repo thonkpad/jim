@@ -13,7 +13,6 @@ module Personal = struct
     name : string;
     sex : sex;
     birthdate : Ptime.date; [@printer Util.pp_date] [@equal Util.equal_date]
-    photo : string option;
   }
   [@@deriving show, eq]
 
