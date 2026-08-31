@@ -1,15 +1,20 @@
 module Personal : sig
-  type sex = Male | Female [@@deriving show, eq]
+  type sex = Male | Female
+
+  val pp_sex : Format.formatter -> sex -> unit
+  val show_sex : sex -> string
+  val equal_sex : sex -> sex -> bool
 
   type t
-  (** Personal information associated with a customer.
 
-      This includes the customer's mandatory [name], [sex], [birthdate], and
-      optional [photo].
+  val pp : Format.formatter -> t -> unit
+  val show : t -> string
+  val equal : t -> t -> bool
 
-      Instances of [Personal_info.t] must be created with [Personal.make]. *)
+  type error = Empty_name
 
-  type error = Empty_name [@@deriving show]
+  val pp_error : Format.formatter -> error -> unit
+  val show_error : error -> string
 
   val make :
     name:string ->
@@ -18,53 +23,28 @@ module Personal : sig
     ?photo:string ->
     unit ->
     (t, error) result
-  (** [Personal.make ~name ~sex ~birthdate ()] creates an instance of
-      [Personal.t].
-
-      The optional [photo] represents a reference to the customer's photo.
-
-      Returns [Error Empty_name] if [name] is an empty string.
-
-      Otherwise, returns [Ok t]. *)
 
   val name : t -> string
-  (** Returns the customer's name. *)
-
   val sex : t -> sex
-  (** Returns the customer's sex. *)
-
   val birthdate : t -> Ptime.date
-  (** Returns the customer's date of birth. *)
-
   val photo : t -> string option
-  (** Returns the optional reference to the customer's photo. *)
 end
 
 module Contact : sig
   type t
-  (** Contact information associated with a customer.
 
-      A customer must have at least one means of contact: either a [phone]
-      number, an [email] address, or both.
+  val pp : Format.formatter -> t -> unit
+  val show : t -> string
+  val equal : t -> t -> bool
 
-      Instances of [Contact.t] must be created with [Contact.make]. *)
+  type error = No_contact | Invalid_email | Invalid_phone
 
-  type error = No_contact | Invalid_email [@@deriving show]
-
+  val pp_error : Format.formatter -> error -> unit
+  val show_error : error -> string
+  val parse_email : string -> bool
   val make : phone:string option -> email:string option -> (t, error) result
-  (** [Contact.make ~phone ~email] creates an instance of [Contact.t].
-
-      Returns [Error No_contact] if both [phone] and [email] are [None].
-
-      Returns [Error Invalid_email] if the supplied email address is invalid.
-
-      Otherwise, returns [Ok t]. *)
-
   val phone : t -> string option
-  (** Returns the customer's optional phone number. *)
-
   val email : t -> string option
-  (** Returns the customer's optional email address. *)
 end
 
 type t
@@ -77,6 +57,10 @@ type t
     [Customer.t].
 
     Instances of [Customer.t] must be created with [Customer.make]. *)
+
+val pp : Format.formatter -> t -> unit
+val show : t -> string
+val equal : t -> t -> bool
 
 type error = Circular_guardian [@@deriving show]
 
