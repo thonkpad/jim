@@ -37,6 +37,10 @@ module Contact = struct
     in
     Re.execp regex email
 
+  let parse_phone phone =
+    let regex = Re.Perl.re "^(\\+63|63|0)9(0-9){9}$" |> Re.compile in
+    Re.execp regex phone
+
   let make ~phone ~email () =
     let ( let* ) = Result.bind in
     let* () =
@@ -46,6 +50,11 @@ module Contact = struct
     let* () =
       match email with
       | Some email when not (parse_email email) -> Error Invalid_email
+      | _ -> Ok ()
+    in
+    let* () =
+      match phone with
+      | Some phone when not (parse_phone phone) -> Error Invalid_phone
       | _ -> Ok ()
     in
     Ok { phone; email }

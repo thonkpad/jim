@@ -34,6 +34,7 @@ module Contact : sig
   val show : t -> string
   val equal : t -> t -> bool
   val parse_email : string -> bool
+  val parse_phone : string -> bool
 
   val make :
     phone:string option -> email:string option -> unit -> (t, error) result
