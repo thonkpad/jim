@@ -6,9 +6,13 @@ let subscription_testable = Jim.Subscription.(Alcotest.testable pp equal)
 let attendance_testable = Jim.Attendance.(Alcotest.testable pp equal)
 let ( let* ) = Result.bind
 
+let get_ok = function
+  | Ok x -> x
+  | Error e -> Alcotest.fail (Customer.show_error e)
+
 let john =
   let name = "John Doe" in
-  let phone = Some "67" in
+  let phone = Some "09569876543" in
   let email = Some "johndoe@prageru.edu" in
   let sex = Customer.Personal.Male in
   let guardian = None in
@@ -22,7 +26,7 @@ let john =
 
 let jane =
   let name = "Jane Doe" in
-  let phone = Some "69" in
+  let phone = Some "09171234567" in
   let email = None in
   let sex = Customer.Personal.Female in
 
