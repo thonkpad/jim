@@ -39,7 +39,7 @@ module Contact = struct
     Re.execp regex email
 
   let parse_phone phone =
-    let regex = Re.Perl.re "^(\\+63|63|0)9(0-9){9}$" |> Re.compile in
+    let regex = Re.Perl.re "^(\\+63|63|0)9[0-9]{9}$" |> Re.compile in
     Re.execp regex phone
 
   let make ~phone ~email () =
