@@ -21,6 +21,7 @@ module Personal : sig
     unit ->
     (t, error) result
 
+  val photo : t -> string option -> t
   val name : t -> string
   val sex : t -> sex
   val birthdate : t -> Ptime.date

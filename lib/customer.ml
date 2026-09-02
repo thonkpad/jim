@@ -21,6 +21,7 @@ module Personal = struct
     if String.is_empty name then Error Empty_name
     else Ok { name; sex; birthdate; photo }
 
+  let update_photo t photo = { t with photo }
   let name t = t.name
   let sex t = t.sex
   let birthdate t = t.birthdate
