@@ -8,7 +8,7 @@ let test_name () =
 
 let test_phone () =
   Alcotest.(check (option string))
-    "same phone" (Some "09171234567")
+    "same phone" (Some "09569876543")
     (john |> Result.get_ok |> contact |> Contact.phone)
 
 let test_sex () =
