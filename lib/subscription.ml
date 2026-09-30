@@ -9,7 +9,7 @@ type t = {
 }
 [@@deriving show, eq]
 
-and plan = Daily | Weekly | Monthly
+and plan = Daily | Weekly | Monthly | TriMonthly | SixMonth | Annual
 and payment = Free | Cash | Gcash
 
 type t_error = Cant_extend_sub | Date_out_of_range
@@ -38,6 +38,15 @@ let make ?(start = Util.today) customer ~plan ~payment =
       Ok { customer; plan; start; finish; payment }
   | Monthly ->
       let* finish = add_days 30 in
+      Ok { customer; plan; start; finish; payment }
+  | TriMonthly ->
+      let* finish = add_days 90 in
+      Ok { customer; plan; start; finish; payment }
+  | SixMonth ->
+      let* finish = add_days 180 in
+      Ok { customer; plan; start; finish; payment }
+  | Annual ->
+      let* finish = add_days 365 in
       Ok { customer; plan; start; finish; payment }
 
 let extend t days =

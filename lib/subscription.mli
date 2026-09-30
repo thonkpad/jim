@@ -9,7 +9,7 @@ type t
 
     Instances of [Subscription.t] must be created with [Subscription.make]. *)
 
-and plan = Daily | Weekly | Monthly
+and plan = Daily | Weekly | Monthly | TriMonthly | SixMonth | Annual
 and payment = Free | Cash | Gcash
 
 type t_error
