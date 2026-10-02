@@ -44,9 +44,10 @@ let monthly_sub =
   let customer = john |> Result.get_ok in
   let plan = Subscription.Monthly in
   let start = (2026, 7, 29) in
+  let student = false in
   let payment = Subscription.Cash in
   let t =
-    match Subscription.make ~start customer ~plan ~payment with
+    match Subscription.make ~start customer ~plan ~student ~payment with
     | Ok t -> t
     | Error _ -> Alcotest.fail "monthly_sub should construct successfully"
   in
