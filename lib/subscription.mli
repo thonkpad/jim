@@ -27,6 +27,7 @@ val customer : t -> Customer.t
 val plan : t -> plan
 val start : t -> Ptime.date
 val finish : t -> Ptime.date
+val student : t -> bool
 val payment : t -> payment
 
 val find : t list -> Customer.t -> t option
@@ -37,6 +38,7 @@ val make :
   ?start:Ptime.date ->
   Customer.t ->
   plan:plan ->
+  student:bool ->
   payment:payment ->
   (t, t_error) result
 (** [Subscription.make] creates an instance of [Subscription.t].

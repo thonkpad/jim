@@ -5,6 +5,7 @@ type t = {
   plan : plan;
   start : Ptime.date; [@printer Util.pp_date] [@equal Util.equal_date]
   finish : Ptime.date; [@printer Util.pp_date] [@equal Util.equal_date]
+  student : bool;
   payment : payment;
 }
 [@@deriving show, eq]
@@ -18,10 +19,11 @@ let customer t = t.customer
 let plan t = t.plan
 let start t = t.start
 let finish t = t.finish
+let student t = t.student
 let payment t = t.payment
 let find ts c = List.find_opt (fun x -> Customer.equal c (customer x)) ts
 
-let make ?(start = Util.today) customer ~plan ~payment =
+let make ?(start = Util.today) customer ~plan ~student ~payment =
   let add_days days =
     let start_t = Ptime.of_date start in
     match start_t with
@@ -32,22 +34,22 @@ let make ?(start = Util.today) customer ~plan ~payment =
         | None -> Error Date_out_of_range)
   in
   match plan with
-  | Daily -> Ok { customer; plan; start; finish = start; payment }
+  | Daily -> Ok { customer; plan; start; finish = start; student; payment }
   | Weekly ->
       let* finish = add_days 7 in
-      Ok { customer; plan; start; finish; payment }
+      Ok { customer; plan; start; finish; student; payment }
   | Monthly ->
       let* finish = add_days 30 in
-      Ok { customer; plan; start; finish; payment }
+      Ok { customer; plan; start; finish; student; payment }
   | TriMonthly ->
       let* finish = add_days 90 in
-      Ok { customer; plan; start; finish; payment }
+      Ok { customer; plan; start; finish; student; payment }
   | SixMonth ->
       let* finish = add_days 180 in
-      Ok { customer; plan; start; finish; payment }
+      Ok { customer; plan; start; finish; student; payment }
   | Annual ->
       let* finish = add_days 365 in
-      Ok { customer; plan; start; finish; payment }
+      Ok { customer; plan; start; finish; student; payment }
 
 let extend t days =
   let ptime_of_finish = Ptime.of_date (finish t) in
